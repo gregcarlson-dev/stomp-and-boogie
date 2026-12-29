@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stomp and Boogie: Shredded Rug Edition</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%231a133d%22/><text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2240%22>🪩</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 1. CYBER STUDIOS SPLASH -->
+    <section id="screen-splash" class="screen active">
+      <div class="splash-card">
+        <div class="studio-badge">CYBER STUDIOS PRESENTS</div>
+        <h1 class="splash-title">STOMP &amp; BOOGIE</h1>
+        <div class="splash-subtitle">SHREDDED RUG EDITION &bull; VERSION 3</div>
+        <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+        <button id="btn-splash-skip" class="btn btn-ghost btn-sm">Skip Intro</button>
+      </div>
+    </section>
+
+    <!-- 2. INTRO / TITLE SCREEN -->
+    <section id="screen-intro" class="screen">
+      <div class="intro-bg"></div>
+      <div class="intro-layout">
+        <div class="intro-hero-stage" id="intro-3d-host"></div>
+        <div class="intro-panel">
+          <div class="pill-badge">CYBER STUDIOS &bull; 3D POSE-TRACKING EDITION &bull; V3</div>
+          <h1 class="hero-title">Stomp and Boogie:<br /><span class="accent-gold">Shredded Rug Edition</span></h1>
+          <p class="hero-lead">
+            Full 3D dancers, giant 10-foot TV move cues, and living-room webcam motion tracking — 100% offline.
+          </p>
+          <div class="intro-actions">
+            <button id="btn-intro-start" class="btn btn-primary btn-xl">▶ Let's Boogie!</button>
+            <button id="btn-intro-fullscreen" class="btn btn-secondary btn-lg">⛶ Fullscreen (F)</button>
+          </div>
+          <div class="intro-meta">
+            <span>10 Starter Tracks</span>
+            <span>&bull;</span>
+            <span>3D Male &amp; Female Dancers</span>
+            <span>&bull;</span>
+            <span>6–10 ft TV Cue Highway</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MAIN MENU -->
+    <section id="screen-menu" class="screen">
+      <header class="top-bar">
+        <div class="brand-lockup">
+          <span class="brand-icon">🪩</span>
+          <span class="brand-name">Stomp and Boogie: <span class="accent-gold">Shredded Rug Edition</span></span>
+        </div>
+        <div class="top-bar-controls">
+          <div class="player-switch" role="group" aria-label="Active Player">
+            <button id="btn-p1" class="seg-btn active" data-player="p1">Player 1</button>
+            <button id="btn-p2" class="seg-btn" data-player="p2">Player 2</button>
+          </div>
+          <div class="star-pill" id="menu-stars-pill">⭐ <span id="menu-stars-count">0</span></div>
+          <button id="btn-menu-quality" class="btn btn-chip" title="Graphics Quality">⚙️ Quality: <span id="menu-quality-label">High</span></button>
+          <button id="btn-menu-mute" class="btn btn-chip" title="Toggle Mute">🔊</button>
+          <button id="btn-menu-fullscreen" class="btn btn-chip" title="Toggle Fullscreen (F)">⛶ Fullscreen</button>
+          <button id="btn-menu-parent" class="btn btn-chip">🛠️ Parent Setup</button>
+        </div>
+      </header>
+
+      <div class="menu-body">
+        <div class="menu-stage-card">
+          <div id="menu-3d-host" class="stage-3d-host"></div>
+          <div class="menu-dancer-caption">
+            <span id="menu-dancer-summary">Player 1 &bull; Girl / Female &bull; Snowflake Queen</span>
+          </div>
+        </div>
+
+        <nav class="menu-nav-grid" aria-label="Main Menu">
+          <button id="btn-go-songs" class="menu-tile tile-play">
+            <span class="tile-icon">🎵</span>
+            <span class="tile-title">Song Picker</span>
+            <span class="tile-sub">10 Starter Tracks + Live Chorus Previews</span>
+          </button>
+          <button id="btn-go-backstage" class="menu-tile tile-backstage">
+            <span class="tile-icon">💃</span>
+            <span class="tile-title">Backstage Dress-Up</span>
+            <span class="tile-sub">Male/Female 3D Models, 8 Hairstyles, Outfits &amp; Stages</span>
+          </button>
+          <button id="btn-go-floor" class="menu-tile tile-floor">
+            <span class="tile-icon">📷</span>
+            <span class="tile-title">Floor Setup</span>
+            <span class="tile-sub">16:9 Webcam, Draggable Rug Box &amp; 3-Step Calibration</span>
+          </button>
+          <button id="btn-go-stickers" class="menu-tile tile-stickers">
+            <span class="tile-icon">🌟</span>
+            <span class="tile-title">Sticker Book</span>
+            <span class="tile-sub"><span id="menu-stickers-count">0</span> / 8 Earned Stickers</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 4. SONG PICKER -->
+    <section id="screen-songs" class="screen">
+      <header class="top-bar">
+        <button class="btn btn-ghost" data-back="menu">← Back</button>
+        <h2 class="screen-heading">🎵 Song Picker</h2>
+        <div class="top-bar-controls">
+          <button id="btn-songs-fullscreen" class="btn btn-chip">⛶ Fullscreen</button>
+        </div>
+      </header>
+
+      <div class="songs-layout">
+        <div class="songs-list-col">
+          <div id="song-list" class="song-list"></div>
+        </div>
+
+        <aside class="song-detail-col">
+          <div class="detail-card">
+            <div class="detail-header">
+              <div id="detail-song-icon" class="detail-icon">☀️</div>
+              <div class="detail-meta">
+                <h3 id="detail-song-title">Select a Song</h3>
+                <div id="detail-song-artist" class="muted">Artist</div>
+                <div class="detail-badges">
+                  <span id="detail-song-bpm" class="badge">120 BPM</span>
+                  <span id="detail-song-vibe" class="badge">Groove</span>
+                  <span id="detail-song-best" class="badge badge-gold">Best: —</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <div class="section-label">Speed Tier (Scroll &amp; Timing)</div>
+              <div id="difficulty-picker" class="diff-grid"></div>
+            </div>
+
+            <div class="detail-section toggles-row">
+              <label class="toggle-pill">
+                <input type="checkbox" id="chk-practice" />
+                <span>🐢 Practice 0.75× Slow-Mo</span>
+              </label>
+              <label class="toggle-pill">
+                <input type="checkbox" id="chk-autodemo" />
+                <span>🤖 Auto-Demo Mode</span>
+              </label>
+            </div>
+
+            <div class="preview-status" id="preview-status">🎧 Hover or click a track for live 10s chorus preview</div>
+
+            <div class="detail-actions">
+              <button id="btn-preview-toggle" class="btn btn-secondary">▶ Play 10s Preview</button>
+              <button id="btn-start-song" class="btn btn-primary btn-lg">🕺 Dance Now!</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. BACKSTAGE DRESS-UP (3D MALE/FEMALE + 8 HAIRSTYLES) -->
+    <section id="screen-backstage" class="screen">
+      <header class="top-bar">
+        <button class="btn btn-ghost" data-back="menu">← Back</button>
+        <h2 class="screen-heading">💃 Backstage 3D Dress-Up</h2>
+        <div class="top-bar-controls">
+          <span class="badge badge-gold" id="backstage-player-badge">Player 1</span>
+          <button id="btn-backstage-save" class="btn btn-primary btn-sm">✓ Save Look</button>
+        </div>
+      </header>
+
+      <div class="backstage-layout">
+        <div class="backstage-preview-col">
+          <div class="body-toggle-bar" id="body-type-bar"></div>
+          <div id="backstage-3d-host" class="backstage-3d-host"></div>
+          <div class="pose-test-bar">
+            <button class="btn btn-chip" data-test-move="up">🙌 Hands Up</button>
+            <button class="btn btn-chip" data-test-move="clap">👏 Clap</button>
+            <button class="btn btn-chip" data-test-move="stomp">🦶 Stomp</button>
+            <button class="btn btn-chip" data-test-move="spin">⭐ Spin</button>
+            <button class="btn btn-chip" data-test-move="sway">🎶 Head Sway</button>
+            <button id="btn-toggle-autospin" class="btn btn-chip">🔄 Auto-Spin</button>
+          </div>
+        </div>
+
+        <div class="backstage-controls-col">
+          <div class="tabs-bar" id="backstage-tabs">
+            <button class="tab-btn active" data-tab="body">Body &amp; Hair</button>
+            <button class="tab-btn" data-tab="outfits">Outfits</button>
+            <button class="tab-btn" data-tab="props">Hats &amp; Props</button>
+            <button class="tab-btn" data-tab="stage">Stage &amp; Rug</button>
+          </div>
+
+          <div class="tab-panel active" data-panel="body">
+            <div class="control-block">
+              <div class="section-label">Hairstyle (8 Sculpted 3D Styles)</div>
+              <div id="grid-hairstyles" class="option-grid cols-4"></div>
+            </div>
+            <div class="control-block">
+              <div class="section-label">Hair Color</div>
+              <div id="grid-hair-colors" class="swatch-row"></div>
+            </div>
+            <div class="control-block">
+              <div class="section-label">Skin Tone</div>
+              <div id="grid-skin-tones" class="swatch-row"></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="outfits">
+            <div class="control-block">
+              <div class="section-label">3D Dance Outfits</div>
+              <div id="grid-costumes" class="option-grid cols-2"></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="props">
+            <div class="control-block">
+              <div class="section-label">3D Hats (Choose "No Hat" to showcase hairstyle)</div>
+              <div id="grid-hats" class="option-grid cols-3"></div>
+            </div>
+            <div class="control-block">
+              <div class="section-label">3D Accessories &amp; Props</div>
+              <div id="grid-accessories" class="option-grid cols-3"></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="stage">
+            <div class="control-block">
+              <div class="section-label">3D Stage Environment</div>
+              <div id="grid-stages" class="option-grid cols-2"></div>
+            </div>
+            <div class="control-block">
+              <div class="section-label">Shredded Rug Glow Color</div>
+              <div id="grid-rug-colors" class="swatch-row"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FLOOR SETUP (16:9 UNCROPPED WEBCAM + REAL DRAGGABLE BOX + 3-STEP CALIBRATION) -->
+    <section id="screen-floor" class="screen">
+      <header class="top-bar">
+        <button class="btn btn-ghost" data-back="menu">← Back</button>
+        <h2 class="screen-heading">📷 Living-Room Floor Setup</h2>
+        <div class="top-bar-controls">
+          <span id="floor-cam-status" class="badge">Camera: Ready</span>
+          <button id="btn-floor-fullscreen" class="btn btn-chip">⛶ Fullscreen</button>
+        </div>
+      </header>
+
+      <div class="floor-layout">
+        <div class="floor-video-col">
+          <div class="video-aspect-frame" id="floor-aspect-frame">
+            <video id="floor-video" class="webcam-video" autoplay muted playsinline></video>
+            <canvas id="floor-skeleton-canvas" class="skeleton-overlay-canvas"></canvas>
+            <div id="floor-no-cam-banner" class="no-cam-banner hidden">
+              <div class="no-cam-icon">📷</div>
+              <div class="no-cam-title">Webcam Preview Standby</div>
+              <div class="no-cam-sub" id="floor-no-cam-msg">Plug in your Logitech webcam or drag the yellow rug box below to pre-configure your floor profile.</div>
+            </div>
+            <!-- REAL INTERACTIVE DRAGGABLE YELLOW RUG BOX -->
+            <div id="rug-box-overlay" class="rug-box-overlay">
+              <div class="rug-box-label" id="rug-box-readout">RUG ZONE: 64% × 84%</div>
+              <div class="rug-zone-line rug-zone-head">HEAD SWAY</div>
+              <div class="rug-zone-line rug-zone-feet">STOMP ZONE</div>
+              <div class="rug-handle handle-nw" data-handle="nw" title="Resize top-left"></div>
+              <div class="rug-handle handle-n" data-handle="n" title="Resize top"></div>
+              <div class="rug-handle handle-ne" data-handle="ne" title="Resize top-right"></div>
+              <div class="rug-handle handle-e" data-handle="e" title="Resize right"></div>
+              <div class="rug-handle handle-se" data-handle="se" title="Resize bottom-right"></div>
+              <div class="rug-handle handle-s" data-handle="s" title="Resize bottom"></div>
+              <div class="rug-handle handle-sw" data-handle="sw" title="Resize bottom-left"></div>
+              <div class="rug-handle handle-w" data-handle="w" title="Resize left"></div>
+            </div>
+          </div>
+
+          <div class="floor-live-strip">
+            <div class="live-detect-pill">Live Motion: <strong id="floor-live-move">Waiting…</strong></div>
+            <div class="zone-meters">
+              <span>Head <i id="meter-head"></i></span>
+              <span>Up <i id="meter-top"></i></span>
+              <span>Left <i id="meter-left"></i></span>
+              <span>Clap <i id="meter-center"></i></span>
+              <span>Right <i id="meter-right"></i></span>
+              <span>Stomp <i id="meter-bottom"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="floor-controls-col">
+          <div class="control-card">
+            <div class="section-label">1. Camera &amp; Framing (Native 16:9 Uncropped)</div>
+            <div class="field-row">
+              <select id="select-camera" class="select-input"></select>
+              <button id="btn-refresh-cams" class="btn btn-chip">↻ Refresh</button>
+            </div>
+            <div id="zoom-control-row" class="slider-block">
+              <div class="slider-head">
+                <span>Camera Hardware Zoom</span>
+                <span id="zoom-val-label">Fixed Wide Lens</span>
+              </div>
+              <input id="slider-zoom" type="range" min="1" max="4" step="0.1" value="1" disabled />
+            </div>
+          </div>
+
+          <div class="control-card">
+            <div class="section-label">2. 3-Step Auto Rug Calibration</div>
+            <p class="small-note" id="calib-status-text">
+              Automatically centers &amp; resizes the yellow rug box from your live movement, or drag any yellow corner/edge handle directly.
+            </p>
+            <div class="calib-actions">
+              <button id="btn-start-calib" class="btn btn-primary">🎯 Start 3-Step Calibration</button>
+              <button id="btn-reset-box" class="btn btn-ghost btn-sm">Reset Box</button>
+            </div>
+          </div>
+
+          <div class="control-card">
+            <div class="section-label">3. Fine-Tune Box &amp; Sensitivity</div>
+            <div class="slider-block">
+              <div class="slider-head"><span>Rug Width</span><span id="lbl-box-w">64%</span></div>
+              <input id="slider-box-w" type="range" min="20" max="96" value="64" />
+            </div>
+            <div class="slider-block">
+              <div class="slider-head"><span>Rug Height</span><span id="lbl-box-h">84%</span></div>
+              <input id="slider-box-h" type="range" min="20" max="96" value="84" />
+            </div>
+            <div class="slider-block">
+              <div class="slider-head"><span>Motion Sensitivity</span><span id="lbl-sens">1.0×</span></div>
+              <input id="slider-sens" type="range" min="0.4" max="2.0" step="0.1" value="1.0" />
+            </div>
+          </div>
+
+          <div class="floor-save-row">
+            <button id="btn-save-floor" class="btn btn-primary btn-lg full-width">✓ Save Floor Profile</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. STICKER BOOK -->
+    <section id="screen-stickers" class="screen">
+      <header class="top-bar">
+        <button class="btn btn-ghost" data-back="menu">← Back</button>
+        <h2 class="screen-heading">🌟 Sticker Book</h2>
+        <div class="top-bar-controls">
+          <span class="badge badge-gold" id="stickers-progress-badge">0 / 8 Unlocked</span>
+        </div>
+      </header>
+      <div class="stickers-body">
+        <div id="stickers-grid" class="stickers-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. GAMEPLAY SCREEN (STRICT 3-ROW NON-OVERLAPPING SPLIT!) -->
+    <section id="screen-play" class="screen screen-play">
+      <!-- ROW 1: SLIM TOP HUD BAR -->
+      <header class="play-hud">
+        <div class="hud-left">
+          <span id="hud-song-title" class="hud-title">Song Title</span>
+          <span id="hud-diff-pill" class="badge">🐰 Bunny</span>
+          <span id="hud-mode-pill" class="badge badge-gold hidden">0.75× Practice</span>
+        </div>
+        <div class="hud-progress-wrap">
+          <div class="hud-progress-track"><div id="hud-progress-fill" class="hud-progress-fill"></div></div>
+          <span id="hud-time" class="hud-time">0:00 / 2:30</span>
+        </div>
+        <div class="hud-right">
+          <div id="hud-stars" class="hud-stars">☆☆☆☆☆</div>
+          <div class="hud-score-box">
+            <span id="hud-score" class="hud-score">0</span>
+            <span id="hud-streak" class="hud-streak">🔥 0</span>
+          </div>
+          <button id="btn-hud-keys" class="btn btn-chip btn-xs" title="Toggle Keyboard/Touch Strip">⌨️ Keys</button>
+          <button id="btn-hud-fullscreen" class="btn btn-chip btn-xs" title="Fullscreen (F)">⛶</button>
+          <button id="btn-hud-pause" class="btn btn-secondary btn-xs">⏸ Pause</button>
+        </div>
+      </header>
+
+      <!-- ROW 2: MIDDLE 3D STAGE VIEWPORT (NEVER COVERED BY HIGHWAY!) -->
+      <div class="play-stage-viewport">
+        <div id="play-3d-host" class="stage-3d-host"></div>
+
+        <!-- Subtle non-blocking hit feedback in upper-left corner -->
+        <div id="play-feedback" class="play-feedback hidden">
+          <div id="play-feedback-word" class="feedback-word">PERFECT!</div>
+          <div id="play-feedback-sub" class="feedback-sub">+100</div>
+        </div>
+
+        <!-- Live Camera & Audio Status Pills (upper-right, above PiP) -->
+        <div class="play-status-bar" id="play-status-bar">
+          <span id="pill-audio-status" class="status-pill-live">🔊 Audio Live</span>
+          <span id="pill-cam-status" class="status-pill-live hidden">📷 Camera Live</span>
+          <button id="btn-enable-cam" class="btn-enable-cam hidden" type="button">📷 Enable Camera</button>
+        </div>
+
+        <!-- Friendly one-tap audio unlock if browser autoplay ever blocks playback -->
+        <div id="tap-music-overlay" class="tap-music-overlay hidden">
+          <button id="btn-tap-music" class="tap-music-btn" type="button">🔊 TAP TO START MUSIC</button>
+        </div>
+
+        <!-- Crisp 16:9 PiP Webcam Corner with Live Neon Skeleton Overlay -->
+        <div id="play-pip" class="play-pip hidden">
+          <video id="play-pip-video" class="webcam-video" autoplay muted playsinline></video>
+          <canvas id="play-pip-skeleton" class="skeleton-overlay-canvas"></canvas>
+          <div class="pip-mode-tag" id="pip-mode-tag">POSE AI</div>
+          <div class="pip-label" id="pip-detect-label">LIVE CAM</div>
+        </div>
+      </div>
+
+      <!-- OPTIONAL COMPACT KEYBOARD STRIP (OFF BY DEFAULT) -->
+      <div id="play-key-strip" class="play-key-strip hidden"></div>
+
+      <!-- ROW 3: HUGE BOTTOM MOVE-CUE HIGHWAY DOCK (6-10 FT TV READABLE!) -->
+      <div class="play-highway-dock" id="play-highway-dock">
+        <div class="highway-left-panel">
+          <div class="hit-zone-card" id="hit-zone-card">
+            <div class="hit-zone-tag">DO IT NOW!</div>
+            <div id="hit-zone-svg" class="hit-zone-svg"></div>
+            <div id="hit-zone-label" class="hit-zone-label">READY</div>
+          </div>
+          <div class="up-next-card" id="up-next-card">
+            <div class="up-next-tag">UP NEXT</div>
+            <div id="up-next-svg" class="up-next-svg"></div>
+            <div id="up-next-label" class="up-next-label">—</div>
+          </div>
+        </div>
+
+        <div class="highway-track-wrap" id="highway-track-wrap">
+          <div class="highway-hit-line"></div>
+          <div class="highway-lanes-bg"></div>
+          <div id="highway-cards" class="highway-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PAUSE MODAL -->
+    <div id="modal-pause" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h2>⏸ Game Paused</h2>
+        <p id="pause-song-name" class="muted">Song Name</p>
+        <div class="modal-actions-col">
+          <button id="btn-pause-resume" class="btn btn-primary btn-lg">▶ Resume Dancing</button>
+          <button id="btn-pause-restart" class="btn btn-secondary">↻ Restart Song</button>
+          <button id="btn-pause-slowmo" class="btn btn-ghost">🐢 Toggle 0.75× Practice</button>
+          <button id="btn-pause-quit" class="btn btn-danger">🎵 Back to Song Picker</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. RESULTS SCREEN -->
+    <section id="screen-results" class="screen">
+      <div class="results-card">
+        <div class="pill-badge">SONG COMPLETE!</div>
+        <h2 id="res-song-title" class="results-title">Song Name</h2>
+        <div id="res-stars" class="results-stars">⭐⭐⭐⭐⭐</div>
+        <div class="results-stats-grid">
+          <div class="stat-box"><span class="stat-label">Score</span><strong id="res-score">0</strong></div>
+          <div class="stat-box"><span class="stat-label">Accuracy</span><strong id="res-acc">100%</strong></div>
+          <div class="stat-box"><span class="stat-label">Best Streak</span><strong id="res-streak">0</strong></div>
+          <div class="stat-box"><span class="stat-label">Perfect / Great</span><strong id="res-hits">0 / 0</strong></div>
+        </div>
+        <div id="res-new-stickers" class="new-stickers-banner hidden"></div>
+        <div class="results-actions">
+          <button id="btn-res-replay" class="btn btn-primary btn-lg">↻ Dance Again</button>
+          <button id="btn-res-songs" class="btn btn-secondary btn-lg">🎵 Pick Another Song</button>
+          <button id="btn-res-menu" class="btn btn-ghost">🏠 Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. PARENT SETUP MODAL (TV SYNC + GRAPHICS QUALITY + VOLUME) -->
+    <div id="modal-parent" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card modal-wide">
+        <div class="modal-head">
+          <h2>🛠️ Parent Setup &amp; TV Sync</h2>
+          <button id="btn-parent-close" class="btn btn-ghost btn-sm">✕ Close</button>
+        </div>
+
+        <div class="parent-grid">
+          <div class="control-card">
+            <div class="section-label">Graphics Quality (Dell Latitude / 55" TV)</div>
+            <div id="parent-quality-grid" class="quality-grid"></div>
+          </div>
+
+          <div class="control-card">
+            <div class="section-label">Target Frame Rate (Match Your TV: 30Hz / 60Hz / 120Hz)</div>
+            <div id="parent-fps-grid" class="option-grid cols-4"></div>
+          </div>
+
+          <div class="control-card">
+            <div class="section-label">Move-Cue Speed (Calm Scroll for Kids)</div>
+            <div id="parent-cue-speed-grid" class="option-grid cols-4"></div>
+          </div>
+
+          <div class="control-card">
+            <div class="section-label">Audio Volumes</div>
+            <div class="slider-block">
+              <div class="slider-head"><span>Music Volume</span><span id="lbl-music-vol">85%</span></div>
+              <input id="slider-music-vol" type="range" min="0" max="100" value="85" />
+            </div>
+            <div class="slider-block">
+              <div class="slider-head"><span>SFX Volume</span><span id="lbl-sfx-vol">75%</span></div>
+              <input id="slider-sfx-vol" type="range" min="0" max="100" value="75" />
+            </div>
+          </div>
+
+          <div class="control-card full-span">
+            <div class="section-label">Roku TV Audio Sync Offset (8-Beat Sync Test)</div>
+            <div class="slider-block">
+              <div class="slider-head"><span>Audio Offset</span><span id="lbl-audio-offset">0 ms</span></div>
+              <input id="slider-audio-offset" type="range" min="-250" max="250" step="10" value="0" />
+            </div>
+            <div class="sync-test-row">
+              <button id="btn-tv-sync-test" class="btn btn-secondary">🔊 Run 8-Beat TV Sync Test</button>
+              <div id="tv-sync-flash" class="sync-flash-dot">BEAT</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

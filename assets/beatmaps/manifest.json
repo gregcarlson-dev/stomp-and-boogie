@@ -1,0 +1,248 @@
+{
+  "game": "Stomp and Boogie: Shredded Rug Edition",
+  "audio_dir": "/workspace/stomp-and-boogie/audio-library",
+  "track_count": 10,
+  "tracks": [
+    {
+      "slug": "almost-there",
+      "title": "Almost There",
+      "filename": "Almost_There.mp3",
+      "json": "/workspace/stomp-and-boogie/beatmaps/almost-there.json",
+      "duration_sec": 144.438,
+      "bpm": 78.4,
+      "bpm_raw": 156.8,
+      "bpm_adjusted": true,
+      "beat_count": 184,
+      "first_beat_sec": 0.743,
+      "preview_window": {
+        "start_sec": 126.735,
+        "end_sec": 136.735
+      },
+      "speed_tiers": {
+        "turtle": 46,
+        "bunny": 92,
+        "cheetah": 184
+      },
+      "validation_ok": true,
+      "validation_errors": [],
+      "bpm_sanity": "matches published tempo"
+    },
+    {
+      "slug": "dance-the-night",
+      "title": "Dance The Night",
+      "filename": "Dance_The_Night_(From_Barbie_The_Album).mp3",
+      "json": "/workspace/stomp-and-boogie/beatmaps/dance-the-night.json",
+      "duration_sec": 176.579,
+      "bpm": 110,
+      "bpm_raw": 110,
+      "bpm_adjusted": false,
+      "beat_count": 315,
+      "first_beat_sec": 0.697,
+      "preview_window": {
+        "start_sec": 45.418,
+        "end_sec": 55.418
+      },
+      "speed_tiers": {
+        "turtle": 79,
+        "bunny": 157,
+        "cheetah": 315
+      },
+      "validation_ok": true,
+      "validation_errors": [],
+      "bpm_sanity": "matches published tempo"
+    },
+    {
+      "slug": "happy",
+      "title": "Happy",
+      "filename": "Happy_(From_Despicable_Me_2_).mp3",
+      "json": "/workspace/stomp-and-boogie/beatmaps/happy.json",
+      "duration_sec": 233.307,
+      "bpm": 160.7,
+      "bpm_raw": 160.7,
+      "bpm_adjusted": false,
+      "beat_count": 615,
+      "first_beat_sec": 0.348,
+      "preview_window": {
+        "start_sec": 193.863,
+        "end_sec": 203.863
+      },
+      "speed_tiers": {
+        "turtle": 154,
+        "bunny": 308,
+        "cheetah": 615
+      },
+      "validation_ok": true,
+      "validation_errors": [],
+      "bpm_sanity": "matches published tempo"
+    },
+    {
+      "slug": "hawaiian-roller-coaster-ride",
+      "title": "Hawaiian Roller Coaster Ride",
+      "filename": "Hawaiian_Roller_Coaster_Ride.mp3",
+      "json": "/workspace/stomp-and-boogie/beatmaps/hawaiian-roller-coaster-ride.json",
+      "duration_sec": 208.227,
+      "bpm": 114.5,
+      "bpm_raw": 114.5,
+      "bpm_adjusted": false,
+      "beat_count": 392,
+      "first_beat_sec": 0.604,
+      "preview_window": {
+        "start_sec": 70.914,
+        "end_sec": 80.914
+      },
+      "speed_tiers": {
+        "turtle": 98,
+        "bunny": 195,
+        "cheetah": 392
+      },
+      "validation_ok": true,
+      "validation_errors": [],
+      "bpm_sanity": "matches published tempo"
+    },
+    {
+      "slug": "hot-wings",
+      "title": "Hot Wings",
+      "filename": "Hot_Wings_(I_Wanna_Party).mp3",
+      "json": "/workspace/stomp-and-boogie/beatmaps/hot-wings.json",
+      "duration_sec": 136.693,
+      "bpm": 130,
+      "bpm_raw": 130,
+      "bpm_adjusted": false,
+      "beat_count": 285,
+      "first_beat_sec": 0.325,
+      "preview_window": {
+        "start_sec": 105.558,
+        "end_sec": 115.558
+      },
+      "speed_tiers": {
+        "turtle": 72,
+        "bunny": 143,
+        "cheetah": 285
+      },
+      "validation_ok": true,
+      "validation_errors": [],
+      "bpm_sanity": "matches published tempo"
+    },
+    {
+      "slug": "into-the-unknown",
+      "title": "Into the Unknown",
+      "filename": "Into_the_Unknown.mp3",
+      "json": "/workspace/stomp-and-boogie/beatmaps/into-the-unknown.json",
+      "duration_sec": 194.849,
+      "bpm": 107.4,
+      "bpm_raw": 107.5,
+      "bpm_adjusted": false,
+      "beat_count": 346,
+      "first_beat_sec": 0.441,
+      "preview_window": {
+        "start_sec": 139.668,
+        "end_sec": 149.668
+      },
+      "speed_tiers": {
+        "turtle": 87,
+        "bunny": 173,
+        "cheetah": 346
+      },
+      "validation_ok": true,
+      "validation_errors": [],
+      "bpm_sanity": "differs from published tempo; kept the pulse measured on this audio file"
+    },
+    {
+      "slug": "let-it-go",
+      "title": "Let It Go",
+      "filename": "Let_It_Go_(From_Frozen_Soundtrack_Version).mp3",
+      "json": "/workspace/stomp-and-boogie/beatmaps/let-it-go.json",
+      "duration_sec": 223.84,
+      "bpm": 137.2,
+      "bpm_raw": 137.3,
+      "bpm_adjusted": false,
+      "beat_count": 495,
+      "first_beat_sec": 0.557,
+      "preview_window": {
+        "start_sec": 186.944,
+        "end_sec": 196.944
+      },
+      "speed_tiers": {
+        "turtle": 123,
+        "bunny": 246,
+        "cheetah": 495
+      },
+      "validation_ok": true,
+      "validation_errors": [],
+      "bpm_sanity": "matches published tempo"
+    },
+    {
+      "slug": "un-poco-loco",
+      "title": "Un Poco Loco",
+      "filename": "Un_Poco_Loco.mp3",
+      "json": "/workspace/stomp-and-boogie/beatmaps/un-poco-loco.json",
+      "duration_sec": 112.205,
+      "bpm": 127.4,
+      "bpm_raw": 127.2,
+      "bpm_adjusted": false,
+      "beat_count": 223,
+      "first_beat_sec": 3.622,
+      "preview_window": {
+        "start_sec": 82.013,
+        "end_sec": 92.013
+      },
+      "speed_tiers": {
+        "turtle": 55,
+        "bunny": 110,
+        "cheetah": 223
+      },
+      "validation_ok": true,
+      "validation_errors": [],
+      "bpm_sanity": "matches published tempo"
+    },
+    {
+      "slug": "we-dont-talk-about-bruno",
+      "title": "We Don't Talk About Bruno",
+      "filename": "We_Don't_Talk_About_Bruno.mp3",
+      "json": "/workspace/stomp-and-boogie/beatmaps/we-dont-talk-about-bruno.json",
+      "duration_sec": 216.12,
+      "bpm": 103.4,
+      "bpm_raw": 103.4,
+      "bpm_adjusted": false,
+      "beat_count": 363,
+      "first_beat_sec": 0.163,
+      "preview_window": {
+        "start_sec": 102.702,
+        "end_sec": 112.702
+      },
+      "speed_tiers": {
+        "turtle": 91,
+        "bunny": 181,
+        "cheetah": 363
+      },
+      "validation_ok": true,
+      "validation_errors": [],
+      "bpm_sanity": "about half the published tempo (published listing is double-time relative to this pulse)"
+    },
+    {
+      "slug": "zero-to-hero",
+      "title": "Zero To Hero",
+      "filename": "Zero_To_Hero.mp3",
+      "json": "/workspace/stomp-and-boogie/beatmaps/zero-to-hero.json",
+      "duration_sec": 140.573,
+      "bpm": 163.7,
+      "bpm_raw": 163.7,
+      "bpm_adjusted": false,
+      "beat_count": 372,
+      "first_beat_sec": 0.093,
+      "preview_window": {
+        "start_sec": 124.645,
+        "end_sec": 134.645
+      },
+      "speed_tiers": {
+        "turtle": 93,
+        "bunny": 186,
+        "cheetah": 372
+      },
+      "validation_ok": true,
+      "validation_errors": [],
+      "bpm_sanity": "matches published tempo"
+    }
+  ],
+  "all_valid": true
+}
