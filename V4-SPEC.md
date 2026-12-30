@@ -1,4 +1,4 @@
-# Stomp and Boogie — V4 Pivot Spec
+# Stomp & Boogie — V4 Pivot Spec
 _Written 2026-12-28 from Chris's direction. Status: SPEC ONLY — no build started. Chris's go starts slice 1._
 
 ## The pivot (Chris's words, organized)

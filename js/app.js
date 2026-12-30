@@ -1,4 +1,4 @@
-// Stomp and Boogie: Shredded Rug Edition (Version 2) — Main Application Controller
+// Stomp & Boogie (Version 2) — Main Application Controller
 import {
   GAME_TITLE,
   BODY_TYPES,

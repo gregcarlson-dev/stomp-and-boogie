@@ -1,6 +1,8 @@
-# Stomp and Boogie — Shredded Rug Edition (V3)
+# Stomp & Boogie (V3)
 
 A browser dance game in the Just Dance / Dance Central mold: your webcam tracks your body with **MediaPipe pose tracking**, and you dance along to the chart. It runs **fully offline** — no server, no account, no uploads; your camera feed never leaves your machine.
+
+**Menu preview:** https://gregcarlson-dev.github.io/stomp/ (songs and camera tracking need the full local package)
 
 ## What's here
 

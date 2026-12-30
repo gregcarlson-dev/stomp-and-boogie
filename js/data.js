@@ -1,6 +1,6 @@
-// Stomp and Boogie: Shredded Rug Edition (Version 3) — Canonical Game Data (100% IP-Clean Original Themes)
+// Stomp & Boogie (Version 3) — Canonical Game Data (100% IP-Clean Original Themes)
 
-export const GAME_TITLE = "Stomp and Boogie: Shredded Rug Edition";
+export const GAME_TITLE = "Stomp & Boogie";
 export const GAME_VERSION = "v3.0";
 
 export const BODY_TYPES = [

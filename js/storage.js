@@ -1,4 +1,4 @@
-// Persistent LocalStorage State for Stomp and Boogie: Shredded Rug Edition (v3)
+// Persistent LocalStorage State for Stomp & Boogie (v3)
 
 const STORAGE_KEY = "stomp_boogie_shredded_rug_v3";
 const LEGACY_STORAGE_KEY = "stomp_boogie_shredded_rug_v2";

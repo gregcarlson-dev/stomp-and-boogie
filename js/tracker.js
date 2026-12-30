@@ -1,4 +1,4 @@
-// Stomp and Boogie: Shredded Rug Edition (Version 3)
+// Stomp & Boogie (Version 3)
 // 100% Offline MediaPipe PoseLandmarker + Live 3D Character Mirroring + Neon Skeleton Overlay
 // Automatic fallback to Calibrated 7-Zone + Head-Sway Motion Detection when MediaPipe/WebGL2 is unavailable
 

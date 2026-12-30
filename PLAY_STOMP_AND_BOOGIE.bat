@@ -1,8 +1,8 @@
 @echo off
-title Stomp and Boogie: Shredded Rug Edition (Version 3)
+title Stomp ^& Boogie (Version 3)
 cd /d "%~dp0"
 echo ============================================================
-echo   STOMP AND BOOGIE: SHREDDED RUG EDITION (Version 3)
+echo   STOMP ^& BOOGIE (Version 3)
 echo   Starting local 100%% offline game server on http://localhost:8765
 echo   Keep this window open while playing!
 echo ============================================================

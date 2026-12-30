@@ -1,4 +1,4 @@
-// Stomp and Boogie: Shredded Rug Edition (v2) — True Three.js 3D Stage & Articulated Dancer Engine
+// Stomp & Boogie (v2) — True Three.js 3D Stage & Articulated Dancer Engine
 import * as THREE from "../vendor/three.module.js";
 import {
   SKIN_TONES,

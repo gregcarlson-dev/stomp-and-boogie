@@ -1,4 +1,4 @@
-STOMP AND BOOGIE: SHREDDED RUG EDITION — VERSION 3 (100% OFFLINE)
+STOMP & BOOGIE — VERSION 3 (100% OFFLINE)
 =================================================================
 
 HOW TO PLAY ON YOUR WINDOWS LAPTOP / 55" TV
